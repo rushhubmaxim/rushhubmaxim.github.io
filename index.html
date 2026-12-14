@@ -96,14 +96,14 @@
     section{padding:40px 0}
   }
   /* music toggle */
-  .music{position:fixed; inset-inline-start:16px; bottom:16px; z-index:30; display:inline-flex; align-items:center; gap:8px;
+  .music{position:fixed; inset-inline-end:16px; bottom:16px; z-index:30; display:inline-flex; align-items:center; gap:8px;
     padding:10px 16px; border-radius:999px; border:1px solid var(--line); cursor:pointer; font:inherit;
     font-weight:700; font-size:14px; color:#fff; background:linear-gradient(90deg,var(--purple),var(--pink));
     box-shadow:0 8px 24px rgba(255,45,149,.28)}
   .music .music-ico{font-size:16px; line-height:1}
   .music[aria-pressed="true"]{background:linear-gradient(90deg,var(--cyan),var(--purple))}
   .music:focus-visible{outline:2px solid var(--cyan); outline-offset:3px}
-  @media (max-width:720px){.music{padding:9px 13px; font-size:13px; bottom:12px; inset-inline-start:12px}}
+  @media (max-width:720px){.music{padding:9px 13px; font-size:13px; bottom:12px; inset-inline-end:12px}}
 </style>
 </head>
 <body>
