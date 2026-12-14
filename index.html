@@ -95,6 +95,15 @@
     .hero .wrap{padding:46px 18px 40px}
     section{padding:40px 0}
   }
+  /* music toggle */
+  .music{position:fixed; inset-inline-start:16px; bottom:16px; z-index:30; display:inline-flex; align-items:center; gap:8px;
+    padding:10px 16px; border-radius:999px; border:1px solid var(--line); cursor:pointer; font:inherit;
+    font-weight:700; font-size:14px; color:#fff; background:linear-gradient(90deg,var(--purple),var(--pink));
+    box-shadow:0 8px 24px rgba(255,45,149,.28)}
+  .music .music-ico{font-size:16px; line-height:1}
+  .music[aria-pressed="true"]{background:linear-gradient(90deg,var(--cyan),var(--purple))}
+  .music:focus-visible{outline:2px solid var(--cyan); outline-offset:3px}
+  @media (max-width:720px){.music{padding:9px 13px; font-size:13px; bottom:12px; inset-inline-start:12px}}
 </style>
 </head>
 <body>
@@ -268,5 +277,33 @@
   </div>
 </footer>
 
+<audio id="bgm" src="newyear-loop.mp3" loop preload="none"></audio>
+<button id="bgmBtn" class="music" type="button" aria-pressed="false" aria-label="تشغيل موسيقى رأس السنة" title="موسيقى رأس السنة">
+  <span class="music-ico" aria-hidden="true">🎵</span>
+  <span class="music-txt">موسيقى</span>
+</button>
+<script>
+(function(){
+  var a = document.getElementById('bgm'), b = document.getElementById('bgmBtn');
+  if (!a || !b) return;
+  var label = b.querySelector('.music-txt');
+  function setPlaying(on){
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    label.textContent = on ? 'إيقاف' : 'موسيقى';
+    b.setAttribute('aria-label', on ? 'إيقاف موسيقى رأس السنة' : 'تشغيل موسيقى رأس السنة');
+  }
+  b.addEventListener('click', function(){
+    if (a.paused) {
+      a.volume = 0.5;
+      var p = a.play();
+      if (p && p.catch) { p.catch(function(){ setPlaying(false); }); }
+    } else {
+      a.pause();
+    }
+  });
+  a.addEventListener('play', function(){ setPlaying(true); });
+  a.addEventListener('pause', function(){ setPlaying(false); });
+})();
+</script>
 </body>
 </html>
